@@ -35,7 +35,7 @@
         "prepare": "husky || exit 0"
     },
     "dependencies": {
-        "@nickbur/hushgard-crypto": "file:../hushgard_crypto"
+        "@nickbur/hushgard-crypto": "1.0.0"
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",
