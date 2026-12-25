@@ -1,0 +1,14 @@
+node_modules/
+package-lock.json
+dist/
+coverage/
+*.log
+.DS_Store
+
+# Editor: only the shared settings are versioned
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# A bot store holds the bot keys and token
+*.store

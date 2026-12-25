@@ -1,0 +1,30 @@
+# Security policy
+
+This SDK gives a program the keys of a Hushgard bot account, so a flaw in it can expose a chat. I read every report about it.
+
+## Reporting a vulnerability
+
+Report vulnerabilities **privately**, never in a public issue or pull request:
+
+- preferred: GitHub's private vulnerability reporting, the **Report a vulnerability** button on this repository's **Security** tab;
+- or email **support@burakov.net** with the subject "Hushgard security".
+
+Include what you found, how to reproduce it and the version or commit you tested. A suggested fix in the report helps; I write the fix myself.
+
+Reports about the rest of Hushgard (apps, server software, services) go through the same channels.
+
+## What happens next
+
+- I acknowledge your report within 7 days.
+- I confirm the issue, fix it and release the fix, and keep you informed along the way.
+- Disclosure is coordinated: publish your findings only after the fix is released, or 90 days after your report, whichever comes first. If a fix needs longer, I'll ask you before that date and explain why.
+
+## Supported versions
+
+Security fixes go into the latest released version.
+
+## Acknowledgements
+
+Researchers who report a valid vulnerability are thanked here, with their consent and under the name they choose.
+
+_No reports yet._

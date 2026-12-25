@@ -1,0 +1,65 @@
+{
+    "name": "@nickbur/hushgard-bot-sdk",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "TypeScript SDK for Hushgard bot accounts: a bot with its own keys that reads and writes end-to-end encrypted chats on your own server, with slash commands, buttons, threads and files.",
+    "license": "Apache-2.0",
+    "author": "Mykola Burakov",
+    "homepage": "https://github.com/Nickbur/hushgard_bot_sdk#readme",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/Nickbur/hushgard_bot_sdk.git"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "bin": {
+        "hushgard-bot": "dist/cli.js"
+    },
+    "files": [
+        "dist",
+        "docs/api.md"
+    ],
+    "scripts": {
+        "fix": "prettier --write --log-level warn . && eslint . --fix",
+        "build": "prettier --check . && eslint . && node scripts/unslop-check.mjs && tsc -p tsconfig.json && vitest run && shx rm -rf dist && tsc -p tsconfig.build.json",
+        "re-install-deps": "npm cache clean --force && shx rm -rf node_modules dist package-lock.json && npm install",
+        "prepare": "husky || exit 0"
+    },
+    "dependencies": {
+        "@nickbur/hushgard-crypto": "file:../hushgard_crypto"
+    },
+    "devDependencies": {
+        "@eslint/js": "10.0.1",
+        "@types/node": "24.19.5",
+        "@vitest/coverage-v8": "5.1.2",
+        "@vitest/eslint-plugin": "1.6.28",
+        "eslint": "10.17.0",
+        "eslint-config-prettier": "10.2.0",
+        "fast-xml-parser": "5.12.2",
+        "globals": "17.15.1",
+        "husky": "9.1.7",
+        "lint-staged": "17.7.1",
+        "prettier": "3.10.3",
+        "shx": "0.4.0",
+        "typescript": "6.0.3",
+        "typescript-eslint": "8.77.0",
+        "vite": "8.4.6",
+        "vitest": "5.1.2"
+    },
+    "engines": {
+        "node": ">=24.16.0"
+    },
+    "lint-staged": {
+        "*.{js,mjs,cjs,ts,mts,cts}": "eslint --fix --no-warn-ignored",
+        "*": "prettier --write --ignore-unknown"
+    }
+}
