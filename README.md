@@ -181,14 +181,11 @@ A person's fingerprint is on the Security page of their Hushgard app. To learn a
 
 ## Development
 
-The SDK and the crypto library are developed side by side, so clone both next to each other. The crypto library builds its MLS engine with [Rust](https://rustup.rs), as [its README](https://github.com/Nickbur/hushgard_crypto#install) describes.
+You need Node.js 24.16 or newer. The crypto library comes from npm.
 
 ```bash
-git clone https://github.com/Nickbur/hushgard_mls.git
-git clone https://github.com/Nickbur/hushgard_crypto.git
 git clone https://github.com/Nickbur/hushgard_bot_sdk.git
-cd hushgard_crypto && node scripts/prepare-local-deps.cjs && npm install && npm run build
-cd ../hushgard_bot_sdk && npm install && npm run build
+cd hushgard_bot_sdk && npm install && npm run build
 ```
 
 `npm run build` is the gate: formatting, lint, a check on text, types, tests with coverage thresholds (90% for every metric, 80% for every file), then the compile to `dist/`. `npm run fix` applies the Prettier and ESLint fixes.
@@ -197,7 +194,7 @@ Bug reports go to [GitHub issues](https://github.com/Nickbur/hushgard_bot_sdk/is
 
 ## Releasing
 
-The published package depends on a release of `@nickbur/hushgard-crypto` that has streamed files (PROTOCOL.md section 5.1), call keys (section 6) and the bot formats (section 12). While the two are developed together, `package.json` points at the folder next to this one. Before a release it names that exact version, and then I tag `vX.Y.Z`. The [release workflow](.github/workflows/release.yml) stops unless the tag matches `package.json` and the dependency is a published version, runs the whole build and publishes to npm with [provenance](https://docs.npmjs.com/generating-provenance-statements).
+`package.json` names an exact release of `@nickbur/hushgard-crypto`. A change that needs something the crypto library hasn't released yet waits for that release. I release by tagging `vX.Y.Z`. The [release workflow](.github/workflows/release.yml) stops unless the tag matches `package.json` and the dependency is a published version, runs the whole build and publishes to npm with [provenance](https://docs.npmjs.com/generating-provenance-statements).
 
 ## License
 

@@ -1,6 +1,6 @@
 # A tag `vX.Y.Z` publishes @nickbur/hushgard-bot-sdk to npm with provenance.
-# The tag must match package.json, and the crypto library must be a published
-# version there, not the sibling folder used during development.
+# The tag must match package.json, and package.json must name a published
+# version of the crypto library, never a local `file:` folder.
 #
 # The build job runs third-party build tools and gets no secrets. Only the
 # publish job holds NPM_TOKEN (`release` environment) and may request the OIDC
