@@ -5,11 +5,14 @@
 <h1 align="center">Hushgard Bot SDK</h1>
 
 <p align="center">
-    <strong>Bots that read and write Hushgard chats from your own server.</strong>
+    <strong>Bots that read and write Hushgard chats from your own server.</strong><br>
+    A TypeScript SDK for Node.js, with slash commands, buttons, threads and files, all end-to-end encrypted.
 </p>
 
 <p align="center">
     <a href="https://hushgard.com"><strong>Hushgard</strong></a>
+    &nbsp;/&nbsp;
+    <a href="https://docs.burakov.net/hushgard/bots">Docs</a>
     &nbsp;/&nbsp;
     <a href="docs/api.md">API</a>
     &nbsp;/&nbsp;
@@ -126,7 +129,7 @@ The store file holds the bot's keys and token, encrypted with AES-256-GCM under 
 
 Both examples run from a clone of this repository after a build (see [Development](#development)), and both need a registered, endorsed bot and `HUSHGARD_BOT_PASSPHRASE`.
 
-### RSS bot
+### [RSS bot](examples/rss-bot/)
 
 Posts what is new in RSS and Atom feeds into one channel. `/feeds` lists them.
 
@@ -146,7 +149,7 @@ On its first run the bot notes what each feed already holds and posts only what 
 
 The addresses in `RSS_FEEDS` are trusted, an internal one included. A redirect to another host is followed only to a public address, so a feed can't point the bot at your own network.
 
-### Deploy bot
+### [Deploy bot](examples/deploy-bot/)
 
 `/deploy staging` asks with Confirm and Cancel buttons. After a confirmation the bot runs your script or calls your webhook and reports the outcome in the thread.
 
@@ -170,7 +173,7 @@ A person's fingerprint is on the Security page of their Hushgard app. To learn a
 
 ## Limits
 
-- Bots work in groups and channels. Direct and high-security chats don't take them.
+- Bots work in groups and channels. Direct chats, high-security chats and chats with outside people don't take them.
 - A bot sees a chat only after a member adds it, and reads older messages only for the key versions it was given.
 - View once messages never reach a bot.
 - One process per bot. Two processes on one bot would both run its commands.
@@ -190,7 +193,7 @@ cd hushgard_bot_sdk && npm install && npm run build
 
 `npm run build` is the gate: formatting, lint, a check on text, types, tests with coverage thresholds (90% for every metric, 80% for every file), then the compile to `dist/`. `npm run fix` applies the Prettier and ESLint fixes.
 
-Bug reports go to [GitHub issues](https://github.com/Nickbur/hushgard_bot_sdk/issues). A pull request is merged after you sign the [Contributor License Agreement](CLA.md), and [CONTRIBUTING.md](CONTRIBUTING.md) lists what a change has to meet.
+Bug reports go to [GitHub issues](https://github.com/Nickbur/hushgard_bot_sdk/issues). A pull request is merged after you sign the [Contributor License Agreement](CLA.md), and [CONTRIBUTING.md](CONTRIBUTING.md) lists what a change has to meet. Report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## Releasing
 
@@ -201,6 +204,8 @@ Bug reports go to [GitHub issues](https://github.com/Nickbur/hushgard_bot_sdk/is
 [Apache License 2.0](LICENSE), copyright Mykola Burakov.
 
 The SDK depends on `@nickbur/hushgard-crypto`, which is under the AGPL-3.0 with an [additional permission](https://github.com/Nickbur/hushgard_crypto/blob/main/LICENSE-ADDITIONAL-PERMISSION.md): a program that uses the library unmodified to talk to Hushgard servers, your bot for example, can carry a license of its own. A modified copy of the crypto library stays under the AGPL.
+
+The Hushgard apps, server software and services are separate products and aren't part of this repository. I build them: [hushgard.com](https://hushgard.com), [burakov.net](https://burakov.net).
 
 <p align="center">
     <sub>Made by <a href="https://burakov.net">burakov</a> / <a href="https://hushgard.com">Hushgard</a> / <a href="https://github.com/Nickbur/hushgard_crypto">Crypto library</a> / <a href="https://github.com/Nickbur/hushgard_bot_sdk/issues">Issues</a></sub>
